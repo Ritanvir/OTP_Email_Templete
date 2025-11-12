@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your OTP Code - <%= process.env.APP_NAME %></title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #eef2f7;
+        font-family: "Inter", Arial, sans-serif;
+        color: #2e2e2e;
+      }
+
+      .container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #e3e6ec;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+      }
+
+      .header {
+        background: #004aad;
+        color: #ffffff;
+        text-align: center;
+        padding: 30px 20px;
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .content {
+        padding: 35px 30px;
+        line-height: 1.7;
+        text-align: left;
+      }
+
+      .content p {
+        font-size: 16px;
+        margin-bottom: 18px;
+      }
+
+      /* OTP Display */
+      .otp-box {
+        background-color: #f7f9fc;
+        border: 1px dashed #b6c4e3;
+        border-radius: 10px;
+        text-align: center;
+        padding: 25px 20px;
+        margin: 25px 0 40px 0;
+      }
+
+      .otp-code {
+        display: inline-block;
+        color: #004aad;
+        font-size: 30px;
+        font-weight: 700;
+        letter-spacing: 6px;
+      }
+
+      /* CTA Button (moved to bottom) */
+      .cta {
+        text-align: left;
+        margin-top: 10px;
+      }
+
+      .cta a {
+        display: inline-block;
+        background: #004aad;
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 14px 38px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background 0.3s ease;
+      }
+
+      .cta a:hover {
+        background: #003580;
+      }
+
+      .note {
+        font-size: 14px;
+        color: #666;
+        margin-top: 25px;
+      }
+
+      .divider {
+        border-top: 1px solid #e8eaee;
+        margin: 35px 0;
+      }
+
+      .footer {
+        background: #f8f9fb;
+        text-align: center;
+        padding: 20px;
+        font-size: 13px;
+        color: #777;
+      }
+
+      @media only screen and (max-width: 600px) {
+        .container {
+          width: 92%;
+          margin: 20px auto;
+        }
+
+        .content {
+          padding: 25px 20px;
+        }
+
+        .otp-code {
+          font-size: 26px;
+          letter-spacing: 4px;
+        }
+
+        .cta a {
+          font-size: 16px;
+          padding: 14px 30px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="header">
+        <h1>Verify Your Email</h1>
+      </div>
+
+      <!-- Body -->
+      <div class="content">
+        <p>Hi <strong><%= name %></strong>,</p>
+
+        <p>
+          To verify your email for
+          <strong><%= process.env.APP_NAME %></strong>, please use the One-Time
+          Password (OTP) below:
+        </p>
+
+        <!-- OTP Display -->
+        <div class="otp-box">
+          <div class="otp-code"><%= otp %></div>
+        </div>
+
+        <p>
+          Alternatively, you can click the button below to verify instantly:
+        </p>
+
+        <!-- CTA Button (moved to bottom) -->
+        <div class="cta">
+          <a href="<%= verificationLink %>">Verify Now</a>
+        </div>
+
+        <p class="note">
+          This code will expire in <strong>10 minutes</strong>. If you didn’t
+          request this, please ignore this email.
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="font-size: 14px; color: #555; text-align: center;">
+          Need help? Contact us at
+          <a
+            href="mailto:support@<%= process.env.APP_NAME.toLowerCase() %>.com"
+            style="color: #004aad; text-decoration: none; font-weight: 500;"
+            >support@<%= process.env.APP_NAME.toLowerCase() %>.com</a
+          >.
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        &copy; <%= new Date().getFullYear() %> <%= process.env.APP_NAME %>.
+        All rights reserved.<br />
+        This is an automated message, please do not reply.
+      </div>
+    </div>
+  </body>
+</html>

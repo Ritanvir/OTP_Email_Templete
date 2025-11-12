@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Send OTP Email</title>
+</head>
+
+<body style="font-family: Arial, sans-serif; text-align: center; margin-top: 60px;">
+  <h2>Email OTP Sender</h2>
+  <p>Enter your name and email to receive a verification code.</p>
+
+  <input type="text" id="name" placeholder="Enter your name" style="padding:10px; width:250px;"><br><br>
+  <input type="email" id="email" placeholder="Enter your email" style="padding:10px; width:250px;"><br><br>
+
+  <button onclick="sendOTP()" style="padding:10px 25px; font-size:16px;">Send OTP</button>
+
+  <script>
+    async function sendOTP() {
+      const username = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+
+      if (!username || !email) {
+        alert("Please enter both name and email.");
+        return;
+      }
+
+      try {
+        const response = await fetch("http://localhost:5000/send-otp", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ username, email }),
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          alert("✅ OTP sent successfully to " + email);
+        } else {
+          alert("❌ Failed to send OTP: " + result.error);
+        }
+      } catch (err) {
+        alert("⚠️ Error connecting to server.");
+        console.error(err);
+      }
+    }
+  </script>
+</body>
+</html>

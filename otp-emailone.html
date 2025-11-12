@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Invitation to Join <%= process.env.APP_NAME %></title>
+    <style>
+      /* Global reset */
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f4f6f8;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+      .email-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        border: 1px solid #e6e6e6;
+      }
+
+      /* Header */
+      .email-header {
+        background-color: #004aad;
+        color: #ffffff;
+        text-align: center;
+        padding: 25px 20px;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 0.3px;
+      }
+
+      /* Body */
+      .email-body {
+        padding: 35px 30px;
+        color: #333333;
+        line-height: 1.6;
+      }
+
+      .email-body p {
+        font-size: 16px;
+        margin-bottom: 18px;
+      }
+
+      /* Button */
+      .button-wrapper {
+        text-align: center;
+        margin: 40px 0;
+      }
+
+      .cta-button {
+        display: inline-block;
+        background-color: #004aad;
+        color: #ffffff !important;
+        text-decoration: none;
+        padding: 14px 38px;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+        text-align: center;
+        min-width: 200px;
+      }
+
+      .cta-button:hover {
+        background-color: #003580;
+      }
+
+      /* Divider */
+      .divider {
+        border-top: 1px solid #eaeaea;
+        margin: 35px 0;
+      }
+
+      /* Footer */
+      .footer {
+        text-align: center;
+        padding: 20px;
+        font-size: 13px;
+        color: #999999;
+        background-color: #f9fafb;
+      }
+
+      /* ✅ Responsive rules — maintain desktop look */
+      @media only screen and (max-width: 600px) {
+        body {
+          background-color: #f4f6f8;
+        }
+
+        .email-container {
+          width: 95% !important;
+          margin: 20px auto !important;
+          border-radius: 10px;
+        }
+
+        .email-body {
+          padding: 25px 20px;
+        }
+
+        .email-header {
+          font-size: 20px;
+          padding: 20px 10px;
+        }
+
+        /* Keep button exactly like desktop */
+        .cta-button {
+          display: inline-block !important;
+          width: auto !important;
+          min-width: 200px !important;
+          padding: 14px 38px !important;
+          font-size: 16px !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="email-container">
+      <!-- Header -->
+      <div class="email-header">
+        Invitation to Join <%= process.env.APP_NAME %>
+      </div>
+
+      <!-- Body -->
+      <div class="email-body">
+        <p>Hey <strong><%= member.fname %></strong>,</p>
+
+        <p>
+          You have been invited by
+          <strong><%= user.fname %> <%= user.lname %></strong>
+          (<%= user.email %>)
+          to join
+          <strong><%= process.env.APP_NAME %></strong>.
+        </p>
+
+        <p>
+          <%= process.env.APP_NAME %> helps you manage all your customer
+          conversations securely and collaboratively from one centralized
+          platform.
+        </p>
+
+        <div class="button-wrapper">
+          <a href="<%= url %>" class="cta-button">Accept Invitation</a>
+        </div>
+
+        <p>
+          Regards,<br />
+          <strong><%= process.env.APP_NAME %></strong>
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="font-size: 14px; color: #666;">
+          If you’re having trouble clicking the “Accept Invitation” button,
+          copy and paste this URL into your browser:
+        </p>
+
+        <p style="word-break: break-all; color: #004aad; font-size: 14px;">
+          <%= url %>
+        </p>
+      </div>
+
+      <!-- Footer -->
+      <div class="footer">
+        &copy; <%= new Date().getFullYear() %> <%= process.env.APP_NAME %>.
+        All rights reserved.<br />
+        This is an automated message, please do not reply.
+      </div>
+    </div>
+  </body>
+</html>
